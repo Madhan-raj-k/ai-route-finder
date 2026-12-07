@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #101410;
+  --color-surface: #171d18;
+  --color-fg: #f3efe4;
+  --color-muted: #a3ad9f;
+  --color-amber: #e6a31a;
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-sans: "Outfit", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    background: var(--color-bg);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    color-scheme: dark;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--color-bg);
+    background-image:
+      linear-gradient(to right, rgba(243, 239, 228, 0.035) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(243, 239, 228, 0.035) 1px, transparent 1px);
+    background-size: 3rem 3rem;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  ::selection {
+    background: var(--color-amber);
+    color: var(--color-bg);
+  }
+}
+
+@layer components {
+  .code {
+    font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  }
+}
+
+@keyframes node-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(230, 163, 26, 0.55);
+  }
+  100% {
+    box-shadow: 0 0 0 14px rgba(230, 163, 26, 0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .node-live {
+    animation: node-pulse 1.5s ease-out infinite;
+  }
+
+  .route-draw {
+    transition: stroke-dashoffset 420ms ease;
+  }
+}
